@@ -3,7 +3,7 @@ return {
         "neovim/nvim-lspconfig",
         config = function()
             -- autocompletion
-            vim.opt.completeopt = { "menuone", "noselect", "popup" }
+            vim.opt.completeopt = { "fuzzy", "noinsert", "menuone", "popup" }
 
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(args)
@@ -54,6 +54,11 @@ return {
             vim.keymap.set("i", "<C-Enter>", function() -- intercept C-Enter to accept completion choice
                 if vim.fn.pumvisible() == 1 then return "<C-y>" end
                 return "<C-Enter>"
+            end, { expr = true })
+
+            vim.keymap.set("i", "<Tab>", function() -- intercept Tab to accept completion choice
+                if vim.fn.pumvisible() == 1 then return "<C-y>" end
+                return "<Tab>"
             end, { expr = true })
 
             -- python
