@@ -123,9 +123,9 @@ vim.keymap.set({ "n" }, "<C-l>", ":wincmd l<cr>", { silent = true })
 -- oil.nvim mappings
 vim.keymap.set({ "n" }, "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
 -- Move Lines
+vim.keymap.set({ "n" }, "<A-j>", "<cmd>m .+1<cr>", { desc = "Move Down", silent = true })
 vim.keymap.set({ "n" }, "<A-k>", "<cmd>m .-2<cr>", { desc = "Move Up", silent = true })
 vim.keymap.set({ "i" }, "<A-j>", "<cmd>m .+1<cr>", { desc = "Move Down", silent = true })
-vim.keymap.set({ "n" }, "<A-j>", "<cmd>m .+1<cr>", { desc = "Move Down", silent = true })
 vim.keymap.set({ "i" }, "<A-k>", "<cmd>m .-2<cr>", { desc = "Move Up", silent = true })
 vim.keymap.set({ "v" }, "<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move Up", silent = true })
 vim.keymap.set({ "v" }, "<A-j>", ":m '>+1<cr>gv=gv", { desc = "Move Down", silent = true })
