@@ -28,3 +28,13 @@ rm blenderkit_data -rf
 
 # Colored ls full output
 alias lsf='ls -lha --color=always'
+# Regenerate mirror list
+alias refresh_mirrors='sudo reflector --sort rate --save /etc/pacman.d/mirrorlist'
+
+# >>> Godot Launcher PATH >>>
+case ":${PATH}:" in
+  *:'/home/berny/.local/share/godot-launcher/bin':*) ;;
+  *) export PATH="${PATH:+${PATH}:}"'/home/berny/.local/share/godot-launcher/bin' ;;
+esac
+# <<< Godot Launcher PATH <<<
+
