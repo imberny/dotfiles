@@ -11,6 +11,7 @@ return {
         local wk = require "which-key"
         wk.add {
             { "<leader>b", group = "buffers" },
+            { "<leader>d", group = "debug" },
             { "<leader>f", group = "find" },
             { "<leader>g", group = "git" },
             { "<leader>l", group = "lsp" },
