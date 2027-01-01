@@ -56,9 +56,9 @@ return {
             end, { expr = true })
 
             vim.keymap.set("i", "<Enter>", function() -- intercept Enter to accept completion choice
-                if vim.fn.pumvisible() == 1 then return "<C-y>" end
-                return "<Enter>"
-            end, { expr = true })
+                if vim.fn.pumvisible() == 1 then return vim.keycode "<C-y>" end
+                return require("nvim-autopairs").autopairs_cr() -- splits {|} over three lines, otherwise a plain Enter
+            end, { expr = true, replace_keycodes = false }) -- autopairs_cr returns already-escaped keys
 
             vim.keymap.set("i", "<C-Enter>", function() -- intercept C-Enter to accept completion choice
                 if vim.fn.pumvisible() == 1 then return "<C-y>" end
