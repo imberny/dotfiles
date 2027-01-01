@@ -14,6 +14,15 @@ return {
                             autotrigger = true,
                         })
                     end
+
+                    if client and client.name == "clangd" then
+                        vim.keymap.set(
+                            "n",
+                            "<leader>lh",
+                            "<cmd>LspClangdSwitchSourceHeader<cr>",
+                            { buffer = args.buf, desc = "Switch source/header" }
+                        )
+                    end
                 end,
             })
 
@@ -77,8 +86,16 @@ return {
 
             vim.lsp.enable { "pyright", "ruff" }
 
+            -- lua (neovim runtime/plugin types are provided by lazydev.lua)
+            vim.lsp.enable { "lua_ls" }
+
             -- gdscript
             vim.lsp.enable { "gdscript" }
+
+            -- c/c++
+            -- Needs a compile_commands.json (in the project root or build/) to resolve includes and flags,
+            -- e.g. `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
+            vim.lsp.enable { "clangd" }
         end,
     },
 }

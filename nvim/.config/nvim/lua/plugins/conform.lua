@@ -19,6 +19,8 @@ return {
         formatters_by_ft = {
             lua = { "stylua" },
             python = { "isort", "black" },
+            c = { "clang-format" },
+            cpp = { "clang-format" },
             -- javascript = { "prettierd", "prettier", stop_after_first = true },
         },
         -- Set default options
