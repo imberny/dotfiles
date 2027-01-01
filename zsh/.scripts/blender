@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs the Blender build set as quick launch in Blender Launcher, with the arguments given.
+# If that build is gone, runs the newest stable one in the launcher's library.
+set -euo pipefail
+
+settings="${XDG_CONFIG_HOME:-$HOME/.config}/Blender Launcher/Blender Launcher.ini"
+if [[ ! -r $settings ]]; then
+    echo "blender: can't read Blender Launcher's settings: $settings" >&2
+    exit 127
+fi
+
+# The line looks like: quick_launch_paths=[\"/first/build\", \"/second/build\"]
+build=$(sed -nE 's/^quick_launch_paths="?\[\\"([^"\\]+)\\".*/\1/p' "$settings" | head -n 1)
+
+if [[ ! -x $build/blender ]]; then
+    library=$(sed -n 's/^library_folder=//p' "$settings" | head -n 1)
+    newest=$(find "$library/stable" -mindepth 2 -maxdepth 2 -name blender -type f -executable 2>/dev/null | sort -V | tail -n 1 || true)
+    if [[ -z $newest ]]; then
+        echo "blender: no build found. Set one as quick launch in Blender Launcher." >&2
+        exit 127
+    fi
+    echo "blender: no usable quick launch build, running $newest" >&2
+    build=${newest%/blender}
+fi
+
+exec "$build/blender" "$@"

@@ -38,3 +38,8 @@ case ":${PATH}:" in
 esac
 # <<< Godot Launcher PATH <<<
 
+# My scripts, from the dotfiles' zsh/.scripts
+case ":${PATH}:" in
+  *":$HOME/.scripts:"*) ;;
+  *) export PATH="$HOME/.scripts:$PATH" ;;
+esac
