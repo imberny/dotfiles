@@ -12,6 +12,7 @@ return {
                 end,
                 desc = "Conditional breakpoint",
             },
+            { "<leader>dt", function() vim.cmd.RustLsp "debug" end, desc = "Debug test at cursor" },
             { "<leader>dr", function() vim.cmd.RustLsp "debuggables" end, desc = "Rust debuggables" },
             {
                 "<leader>dl",
@@ -26,6 +27,15 @@ return {
         },
         config = function()
             local dap = require "dap"
+
+            -- rustaceanvim only adds target/debug/deps, but Cargo puts libbevy_dylib.so in target/debug
+            dap.listeners.on_config["cargo_dylibs"] = function(config)
+                local path = type(config.env) == "table" and config.env.LD_LIBRARY_PATH
+                if config.type ~= "codelldb" or not path then return config end
+                config = vim.deepcopy(config)
+                config.env.LD_LIBRARY_PATH = config.cwd .. "/target/debug:" .. path
+                return config
+            end
 
             -- Installed via mason (:MasonInstall codelldb). Also picked up by rustaceanvim.
             dap.adapters.codelldb = {
